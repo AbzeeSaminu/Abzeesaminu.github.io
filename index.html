@@ -13,7 +13,7 @@
 <canvas id="galaxy"></canvas>
 
 <header class="nav"><div class="wrap">
-  <a class="brand" href="#hero">abzee<b>@</b>galaxy</a>
+  <a class="brand" href="#hero">abzeesaminu<b>@</b>blog</a>
   <nav><a href="#hero">~</a><a href="#writeups">writeups</a><a href="#ctf">ctf-author</a><a href="#about">about</a></nav>
 </div></header>
 
@@ -67,18 +67,17 @@ $('nm').textContent=ME.name;$('bio').textContent=ME.bio;$('abt').textContent=ME.
 $('ttl').textContent=`${ME.user}@${ME.host}: ~`;
 $('badges').innerHTML=ME.certs.map(c=>`<span class="badge hot">🏅 ${esc(c)}</span>`).join('')+'<span class="badge">🚩 CTF Author</span>';
 $('s1').textContent=WRITEUPS.length;$('s2').textContent=CTFS.length;$('s3').textContent=ME.certs.length;
-$('social').innerHTML=[['github',ME.github],['x',ME.x],['linkedin',ME.linkedin]].map(([k,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener">${k}</a>`).join('');
+$('social').innerHTML=[['blog',ME.blog],['github',ME.github],['x',ME.x],['linkedin',ME.linkedin]].map(([k,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener">${k}</a>`).join('');
 $('skills').innerHTML=Object.entries(SKILLS).map(([k,v])=>`<div class="sk"><b>[${esc(k)}]</b><div>${v.map(esc).join(' · ')}</div></div>`).join('');
-/* rotating role */
 let ri=0,ci=0,del=false;(function tick(){const w=ME.tagline[ri];ci+=del?-1:1;$('role').textContent='> '+w.slice(0,ci);
  let t=del?40:90;if(!del&&ci===w.length){del=true;t=1400}else if(del&&ci===0){del=false;ri=(ri+1)%ME.tagline.length;t=300}setTimeout(tick,t)})();
-/* writeups + filters */
 const cats=['All',...new Set(WRITEUPS.map(w=>w.c))];
-function draw(f){$('wgrid').innerHTML=WRITEUPS.filter(w=>f==='All'||w.c===f).sort((a,b)=>b.d.localeCompare(a.d)).map(w=>
+const soon='<div class="glass card"><div class="top"><span>status</span></div><h3>Coming soon</h3><p>Fresh writeups are on the way.</p></div>';
+function draw(f){$('wgrid').innerHTML=!WRITEUPS.length?soon:WRITEUPS.filter(w=>f==='All'||w.c===f).sort((a,b)=>b.d.localeCompare(a.d)).map(w=>
 `<a class="glass card" href="${esc(w.u)}"><div class="top"><span>${esc(w.c)} · ${esc(w.d)}</span><span class="lv ${esc(w.l)}">${esc(w.l)}</span></div><h3>${esc(w.t)}</h3><div class="tg">${(w.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></a>`).join('');
  $('filters').innerHTML=cats.map(c=>`<button class="f ${c===f?'on':''}" data-f="${esc(c)}">${esc(c)}</button>`).join('')}
 $('filters').onclick=e=>{const b=e.target.closest('[data-f]');if(b)draw(b.dataset.f)};draw('All');
-$('cgrid').innerHTML=CTFS.map(c=>`<a class="glass card" href="${esc(c.u)}"><div class="top"><span>${esc(c.ev)}</span><span class="lv Hard">${esc(c.cat)} · ${esc(c.pts)}pts</span></div><h3>${esc(c.t)}</h3><p>${esc(c.note)}</p></a>`).join('');
+$('cgrid').innerHTML=!CTFS.length?soon:CTFS.map(c=>`<a class="glass card" href="${esc(c.u)}"><div class="top"><span>${esc(c.ev)}</span><span class="lv Hard">${esc(c.cat)} · ${esc(c.pts)}pts</span></div><h3>${esc(c.t)}</h3><p>${esc(c.note)}</p></a>`).join('');
 </script>
 <script src="assets/terminal.js"></script>
 </body>
