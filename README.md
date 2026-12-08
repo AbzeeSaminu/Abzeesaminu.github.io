@@ -27,8 +27,8 @@ I work as a penetration tester and CTF author. I root machines, design challenge
 | **Role** | Penetration Tester, CTF Author |
 | **Certifications** | PNPT |
 | **Focus** | Active Directory, Mobile Pentesting, Web, AI |
-| **Currently working on** | My first writeups (coming soon) |
-| **Open to** | Collaboration on security projects, CTF teams, research |
+| **Currently working on** | Writeups (coming soon) |
+| **Open to** | Collaboration on security projects, CTF author/challenges, research |
 
 ## What I do
 
