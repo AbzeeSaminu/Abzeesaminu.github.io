@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abzee Saminu | PNPT · CTF Author · Writeups</title>
+<meta name="description" content="Abzee Saminu - PNPT certified penetration tester, CTF author. Writeups from TryHackMe, HackTheBox, VulnHub and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<canvas id="galaxy"></canvas>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#hero">abzee<b>@</b>galaxy</a>
+  <nav><a href="#hero">~</a><a href="#writeups">writeups</a><a href="#ctf">ctf-author</a><a href="#about">about</a></nav>
+</div></header>
+
+<main class="wrap">
+<div class="hero" id="hero">
+  <aside class="glass me">
+    <div class="avatar">AS</div>
+    <div><h1 id="nm"></h1><div class="role" id="role"></div></div>
+    <div class="badges" id="badges"></div>
+    <p id="bio"></p>
+    <div class="stats">
+      <div class="stat"><b id="s1">0</b><span>writeups</span></div>
+      <div class="stat"><b id="s2">0</b><span>ctf authored</span></div>
+      <div class="stat"><b id="s3">0</b><span>certs</span></div>
+    </div>
+    <div class="social" id="social"></div>
+  </aside>
+  <div class="glass tw">
+    <div class="bar"><i></i><i></i><i></i><span id="ttl"></span></div>
+    <div id="term" aria-live="polite"></div>
+  </div>
+</div>
+
+<section id="writeups">
+  <div class="h"><h2>Writeups</h2><code>$ ls ./writeups</code></div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="wgrid"></div>
+</section>
+
+<section id="ctf">
+  <div class="h"><h2>CTF Author</h2><code>$ cat ./challenges-authored</code></div>
+  <div class="grid" id="cgrid"></div>
+</section>
+
+<section id="about">
+  <div class="h"><h2>About</h2><code>$ whoami</code></div>
+  <div class="glass about">
+    <div><h4>Story</h4><p id="abt" style="color:var(--dim)"></p></div>
+    <div><h4>Arsenal</h4><div id="skills"></div></div>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="y"></span> Abzee Saminu · hack the planet, document the path.</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/galaxy.js"></script>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('nm').textContent=ME.name;$('bio').textContent=ME.bio;$('abt').textContent=ME.bio;$('y').textContent=new Date().getFullYear();
+$('ttl').textContent=`${ME.user}@${ME.host}: ~`;
+$('badges').innerHTML=ME.certs.map(c=>`<span class="badge hot">🏅 ${esc(c)}</span>`).join('')+'<span class="badge">🚩 CTF Author</span>';
+$('s1').textContent=WRITEUPS.length;$('s2').textContent=CTFS.length;$('s3').textContent=ME.certs.length;
+$('social').innerHTML=[['github',ME.github],['x',ME.x],['linkedin',ME.linkedin]].map(([k,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener">${k}</a>`).join('');
+$('skills').innerHTML=Object.entries(SKILLS).map(([k,v])=>`<div class="sk"><b>[${esc(k)}]</b><div>${v.map(esc).join(' · ')}</div></div>`).join('');
+/* rotating role */
+let ri=0,ci=0,del=false;(function tick(){const w=ME.tagline[ri];ci+=del?-1:1;$('role').textContent='> '+w.slice(0,ci);
+ let t=del?40:90;if(!del&&ci===w.length){del=true;t=1400}else if(del&&ci===0){del=false;ri=(ri+1)%ME.tagline.length;t=300}setTimeout(tick,t)})();
+/* writeups + filters */
+const cats=['All',...new Set(WRITEUPS.map(w=>w.c))];
+function draw(f){$('wgrid').innerHTML=WRITEUPS.filter(w=>f==='All'||w.c===f).sort((a,b)=>b.d.localeCompare(a.d)).map(w=>
+`<a class="glass card" href="${esc(w.u)}"><div class="top"><span>${esc(w.c)} · ${esc(w.d)}</span><span class="lv ${esc(w.l)}">${esc(w.l)}</span></div><h3>${esc(w.t)}</h3><div class="tg">${(w.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></a>`).join('');
+ $('filters').innerHTML=cats.map(c=>`<button class="f ${c===f?'on':''}" data-f="${esc(c)}">${esc(c)}</button>`).join('')}
+$('filters').onclick=e=>{const b=e.target.closest('[data-f]');if(b)draw(b.dataset.f)};draw('All');
+$('cgrid').innerHTML=CTFS.map(c=>`<a class="glass card" href="${esc(c.u)}"><div class="top"><span>${esc(c.ev)}</span><span class="lv Hard">${esc(c.cat)} · ${esc(c.pts)}pts</span></div><h3>${esc(c.t)}</h3><p>${esc(c.note)}</p></a>`).join('');
+</script>
+<script src="assets/terminal.js"></script>
+</body>
+</html>
