@@ -1,2 +1,78 @@
-# abzeesec.github.io
-Abzeesec.github.io
+<div align="center">
+
+# Abzee Saminu
+
+### Penetration Tester | CTF Author | Writeup Writer
+
+Abduljalal Saminu. I break into boxes, build CTF challenges, then write down exactly how.
+
+<a href="https://abzeesec.github.io"><img src="https://img.shields.io/badge/Blog-abzeesec.github.io-9d8cff?style=for-the-badge&logo=githubpages&logoColor=white" alt="Blog"></a>
+<a href="https://x.com/AbzeeSaminu"><img src="https://img.shields.io/badge/X-@AbzeeSaminu-1d9bf0?style=for-the-badge&logo=x&logoColor=white" alt="X"></a>
+
+<a href="https://ng.linkedin.com/in/abzee-saminu-5ba253236"><img src="https://img.shields.io/badge/LinkedIn-Abzee_Saminu-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+
+<img src="https://img.shields.io/badge/PNPT-Certified-ff6b57?style=flat-square" alt="PNPT">
+<img src="https://img.shields.io/badge/CTF-Author-a78bfa?style=flat-square" alt="CTF Author">
+
+</div>
+
+---
+
+## About me
+
+I work as a penetration tester and CTF author. I root machines, design challenges for others to solve, and publish a full writeup for each one on my blog. The goal is to show the real thinking behind each step, not just the final flag.
+
+| | |
+|---|---|
+| **Role** | Penetration Tester, CTF Author |
+| **Certifications** | PNPT |
+| **Focus** | Active Directory, Mobile Pentesting, Web, AI |
+| **Currently working on** | My first writeups (coming soon) |
+| **Open to** | Collaboration on security projects, CTF teams, research |
+
+## What I do
+
+- **Active Directory pentesting:** enumeration, attack paths, credential abuse and lateral movement
+- **Mobile pentesting:** Android and iOS app analysis, runtime instrumentation and traffic interception
+- **Web application testing:** authentication, injection and access control flaws
+- **AI security:** testing AI-powered applications and LLM-integrated systems
+- **CTF authoring:** building challenges and publishing the thinking behind them
+- **Writing and teaching:** step-by-step writeups that explain why an attack works, not only what to type
+
+## Tools I use
+
+![Nmap](https://img.shields.io/badge/Nmap-111827?style=flat-square)
+![NetExec](https://img.shields.io/badge/NetExec-111827?style=flat-square)
+![BloodHound](https://img.shields.io/badge/BloodHound-111827?style=flat-square)
+![Impacket](https://img.shields.io/badge/Impacket-111827?style=flat-square)
+![Responder](https://img.shields.io/badge/Responder-111827?style=flat-square)
+![Metasploit](https://img.shields.io/badge/Metasploit-111827?style=flat-square)
+![Burp Suite](https://img.shields.io/badge/Burp_Suite-111827?style=flat-square)
+![ffuf](https://img.shields.io/badge/ffuf-111827?style=flat-square)
+![Frida](https://img.shields.io/badge/Frida-111827?style=flat-square)
+![Objection](https://img.shields.io/badge/Objection-111827?style=flat-square)
+![MobSF](https://img.shields.io/badge/MobSF-111827?style=flat-square)
+![jadx](https://img.shields.io/badge/jadx-111827?style=flat-square)
+![Python](https://img.shields.io/badge/Python-111827?style=flat-square&logo=python&logoColor=white)
+![PowerShell](https://img.shields.io/badge/PowerShell-111827?style=flat-square&logo=powershell&logoColor=white)
+![Linux](https://img.shields.io/badge/Linux-111827?style=flat-square&logo=linux&logoColor=white)
+
+## Featured writeups
+
+Coming soon.
+
+
+## Let's connect
+
+- **Blog:** [abzeesec.github.io](https://abzeesec.github.io)
+- **LinkedIn:** [abzee-saminu](https://ng.linkedin.com/in/abzee-saminu-5ba253236)
+- **X:** [@AbzeeSaminu](https://x.com/AbzeeSaminu)
+- **GitHub:** You've Already Made It Here xd:).
+
+> Stuck on one of my writeups? Send me a message and I'll help.
+
+<div align="center">
+
+*Try harder.*
+
+</div>
