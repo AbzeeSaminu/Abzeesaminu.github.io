@@ -64,7 +64,7 @@ Coming soon.
 
 ## Let's connect
 
-- **Blog:** [abzeesec.github.io](https://abzeesec.github.io)
+- **Blog:** [abzeesec.github.io](https://abzeesaminu.github.io)
 - **LinkedIn:** [abzee-saminu](https://ng.linkedin.com/in/abzee-saminu-5ba253236)
 - **X:** [@AbzeeSaminu](https://x.com/AbzeeSaminu)
 - **GitHub:** You've Already Made It Here xd:).
