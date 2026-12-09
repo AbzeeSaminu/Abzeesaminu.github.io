@@ -2,6 +2,7 @@
 title: Soccer
 platform: HackTheBox
 level: Easy
+os: Linux
 date: 2026-12-01
 tags: [nmap, web, privesc]
 ---
