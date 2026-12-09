@@ -24,6 +24,29 @@ pre code,.highlight pre{background:none;border:0;padding:0;margin:0}
 article img{max-width:100%;border-radius:10px;border:1px solid var(--line)}
 .meta{font:12px var(--mono);color:var(--dim);margin-bottom:24px}
 .flag{color:var(--w)}
+.page{display:grid;grid-template-columns:210px minmax(0,820px);gap:28px;justify-content:center;align-items:start;margin:40px auto}
+.page article{margin:0;max-width:none}
+.toc{position:sticky;top:84px;max-height:calc(100vh - 110px);overflow:auto;padding:18px 16px;font-size:13px}
+.toc b{display:block;font:700 12px var(--mono);color:var(--v);margin-bottom:10px;letter-spacing:.08em}
+.toc a{display:block;color:var(--dim);padding:4px 0 4px 10px;border-left:2px solid transparent;line-height:1.4}
+.toc a.sub{padding-left:22px;font-size:12px}
+.toc a:hover{color:#fff}
+.toc a.on{color:var(--c);border-left-color:var(--c)}
+@media(max-width:1000px){.page{grid-template-columns:minmax(0,1fr)}.toc{display:none}}
+.box{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 24px;background:rgba(10,8,28,.5)}
+.box-h{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 22px;background:linear-gradient(90deg,rgba(74,222,128,.10),rgba(167,139,250,.08));border-bottom:1px solid var(--line)}
+.box-h h1{margin:0;font-size:30px;color:var(--g);text-shadow:0 0 18px rgba(74,222,128,.45)}
+.lvl{font:700 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:6px 16px;border-radius:99px;border:1px solid;color:#fff}
+.lvl.easy{border-color:#4ade80;background:rgba(74,222,128,.15)}
+.lvl.medium{border-color:#fbbf24;background:rgba(251,191,36,.15)}
+.lvl.hard{border-color:#fb7185;background:rgba(251,113,133,.15)}
+.lvl.insane{border-color:#a78bfa;background:rgba(167,139,250,.18)}
+.box-r{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;padding:18px 22px}
+.box-r div span{display:block;font:11px var(--mono);letter-spacing:.1em;color:var(--dim);text-transform:uppercase;margin-bottom:4px}
+.box-r div b{font-size:18px;color:#fff;font-weight:500}
+.osv{display:flex;align-items:center;gap:10px}.osi{width:26px;height:26px;flex:none}
+.box .tg{padding:0 22px 18px;margin:0 !important}
+
 </style></head>
 <body><canvas id="galaxy"></canvas>
 <header class="nav"><div class="wrap"><a class="brand" href="/">abzeesaminu<b>@</b>blog</a><nav>
@@ -32,11 +55,23 @@ article img{max-width:100%;border-radius:10px;border:1px solid var(--line)}
 {% elsif page.collection == "research" %}<a href="/#research">← all research</a>
 {% else %}<a href="/#machines">← all machines</a>{% endif %}
 </nav></div></header>
-<main class="wrap"><article class="glass">
-<div class="meta">
+<main class="wrap"><div class="page">
+<aside class="toc glass" id="toc" hidden><b>ON THIS PAGE</b></aside>
+<article class="glass" id="post">
 {%- if page.collection == "machines" -%}
-  {{ page.platform }} · {{ page.level }} · {{ page.date | date: "%Y-%m-%d" }}
-{%- elsif page.collection == "research" -%}
+{%- assign lv = page.level | default: "" | downcase -%}
+<div class="box">
+  <div class="box-h"><h1>{{ page.title }}</h1>{% if page.level %}<span class="lvl {{ lv }}">{{ page.level }}</span>{% endif %}</div>
+  <div class="box-r">
+    {% if page.platform %}<div><span>Platform</span><b>{{ page.platform }}</b></div>{% endif %}
+    {% if page.os %}{%- assign osn = page.os | downcase -%}<div><span>OS</span><b class="osv">{%- if osn == "linux" -%}<svg class="osi" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="7" cy="19" rx="2.6" ry="6" transform="rotate(18 7 19)" fill="#1f2937"/><ellipse cx="25" cy="19" rx="2.6" ry="6" transform="rotate(-18 25 19)" fill="#1f2937"/><ellipse cx="16" cy="19" rx="9" ry="11" fill="#1f2937" stroke="#64748b" stroke-width=".8"/><ellipse cx="16" cy="21" rx="5.6" ry="8" fill="#f1f5f9"/><circle cx="16" cy="9.5" r="5.6" fill="#1f2937" stroke="#64748b" stroke-width=".8"/><circle cx="13.8" cy="8.6" r="1.5" fill="#fff"/><circle cx="18.2" cy="8.6" r="1.5" fill="#fff"/><circle cx="14" cy="8.8" r=".7" fill="#000"/><circle cx="18" cy="8.8" r=".7" fill="#000"/><polygon points="13.6,11 18.4,11 16,14" fill="#fbbf24"/><ellipse cx="11.5" cy="29.5" rx="3.4" ry="1.4" fill="#fbbf24"/><ellipse cx="20.5" cy="29.5" rx="3.4" ry="1.4" fill="#fbbf24"/></svg>{%- elsif osn == "windows" -%}<svg class="osi" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="12.5" height="12.5" rx="1" fill="#38bdf8"/><rect x="16.5" y="3" width="12.5" height="12.5" rx="1" fill="#38bdf8"/><rect x="3" y="16.5" width="12.5" height="12.5" rx="1" fill="#38bdf8"/><rect x="16.5" y="16.5" width="12.5" height="12.5" rx="1" fill="#38bdf8"/></svg>{%- elsif osn == "active directory" or osn == "ad" -%}<svg class="osi" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 10v5M6 22v-4.5h20V22M16 15v7" fill="none" stroke="#8b88b5" stroke-width="1.6" stroke-linejoin="round"/><rect x="10" y="2.5" width="12" height="8" rx="1.5" fill="#a78bfa"/><rect x="1.5" y="22" width="9" height="7.5" rx="1.5" fill="#22d3ee"/><rect x="11.5" y="22" width="9" height="7.5" rx="1.5" fill="#22d3ee"/><rect x="21.5" y="22" width="9" height="7.5" rx="1.5" fill="#22d3ee"/></svg>{%- endif -%}{{ page.os }}</b></div>{% endif %}
+    <div><span>Write-up date</span><b>{{ page.date | date: "%d %b %Y" }}</b></div>
+  </div>
+  {% if page.tags and page.tags.size > 0 %}<div class="tg">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</div>{% endif %}
+</div>
+{%- else -%}
+<div class="meta">
+{%- if page.collection == "research" -%}
   {{ page.category }} · {{ page.date | date: "%Y-%m-%d" }}
 {%- else -%}
   {{ page.event }} · {{ page.category }}{% if page.points %} · {{ page.points }} pts{% endif %} · {{ page.date | date: "%Y-%m-%d" }}
@@ -44,7 +79,33 @@ article img{max-width:100%;border-radius:10px;border:1px solid var(--line)}
 </div>
 <h1>{{ page.title }}</h1>
 {% if page.tags and page.tags.size > 0 %}<div class="tg" style="margin:0 0 22px">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</div>{% endif %}
+{%- endif %}
 {{ content }}
-</article></main>
+</article></div></main>
 <script src="/assets/galaxy.js"></script>
+<script>
+(function(){
+  var hs=[].slice.call(document.querySelectorAll('#post h2, #post h3'));
+  var toc=document.getElementById('toc');
+  if(hs.length<3||!toc)return;
+  var links=[];
+  hs.forEach(function(h,i){
+    if(!h.id)h.id='sec-'+i;
+    var a=document.createElement('a');
+    a.href='#'+h.id;a.textContent=h.textContent;
+    if(h.tagName==='H3')a.className='sub';
+    toc.appendChild(a);links.push(a);
+  });
+  toc.hidden=false;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        links.forEach(function(l){l.classList.remove('on')});
+        var i=hs.indexOf(e.target);if(links[i])links[i].classList.add('on');
+      }
+    });
+  },{rootMargin:'-80px 0px -70% 0px'});
+  hs.forEach(function(h){io.observe(h)});
+})();
+</script>
 </body></html>
