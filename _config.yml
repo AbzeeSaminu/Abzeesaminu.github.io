@@ -5,6 +5,7 @@ collections_dir: posts
 
 exclude:
   - README.md
+  - templates
 
 collections:
   machines:
