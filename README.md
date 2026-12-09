@@ -2,11 +2,11 @@
 
 # Abzee Saminu
 
-### Penetration Tester | CTF Author | Writeup Writer
+### Penetration Tester | Mobile Pentester | API Hacker | AI Researcher | CTF Author
 
-Abduljalal Saminu. I break into boxes, build CTF challenges, then write down exactly how.
+Abduljalal Saminu. I love security and breaking things the ethical way, and I document my work so people new to the field can learn from it.
 
-<a href="https://abzeesec.github.io"><img src="https://img.shields.io/badge/Blog-abzeesec.github.io-9d8cff?style=for-the-badge&logo=githubpages&logoColor=white" alt="Blog"></a>
+<a href="https://abzeesaminu.github.io"><img src="https://img.shields.io/badge/Blog-abzeesaminu.github.io-9d8cff?style=for-the-badge&logo=githubpages&logoColor=white" alt="Blog"></a>
 <a href="https://x.com/AbzeeSaminu"><img src="https://img.shields.io/badge/X-@AbzeeSaminu-1d9bf0?style=for-the-badge&logo=x&logoColor=white" alt="X"></a>
 
 <a href="https://ng.linkedin.com/in/abzee-saminu-5ba253236"><img src="https://img.shields.io/badge/LinkedIn-Abzee_Saminu-0a66c2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
@@ -20,14 +20,14 @@ Abduljalal Saminu. I break into boxes, build CTF challenges, then write down exa
 
 ## About me
 
-I work as a penetration tester and CTF author. I root machines, design challenges for others to solve, and publish a full writeup for each one on my blog. The goal is to show the real thinking behind each step, not just the final flag.
+I'm a penetration tester and CTF author. I love security and breaking things the ethical way, and I document my work so people new to the field can learn from it. I do security research too, including AI and API hacking, and I publish my writeups, challenges and research on my blog. Outside of security, I love playing games.
 
 | | |
 |---|---|
-| **Role** | Penetration Tester, CTF Author |
+| **Role** | Penetration Tester, CTF Author, Security Researcher |
 | **Certifications** | PNPT |
-| **Focus** | Active Directory, Mobile Pentesting, Web, AI |
-| **Currently working on** | Writeups (coming soon) |
+| **Focus** | Active Directory, Mobile Pentesting, Web, API Hacking, AI Security |
+| **Currently working on** | Writeups and security research |
 | **Open to** | Collaboration on security projects, CTF author/challenges, research |
 
 ## What I do
@@ -35,9 +35,10 @@ I work as a penetration tester and CTF author. I root machines, design challenge
 - **Active Directory pentesting:** enumeration, attack paths, credential abuse and lateral movement
 - **Mobile pentesting:** Android and iOS app analysis, runtime instrumentation and traffic interception
 - **Web application testing:** authentication, injection and access control flaws
-- **AI security:** testing AI-powered applications and LLM-integrated systems
-- **CTF authoring:** building challenges and publishing the thinking behind them
-- **Writing and teaching:** step-by-step writeups that explain why an attack works, not only what to type
+- **API hacking:** broken object level authorization, authentication flaws and mass assignment
+- **AI security research:** testing AI-powered applications and LLM-integrated systems
+- **CTF authoring:** building challenges for others to solve
+- **Writing:** writeups and research notes published on the blog
 
 ## Tools I use
 
@@ -64,7 +65,7 @@ Coming soon.
 
 ## Let's connect
 
-- **Blog:** [abzeesec.github.io](https://abzeesaminu.github.io)
+- **Blog:** [abzeesaminu.github.io](https://abzeesaminu.github.io)
 - **LinkedIn:** [abzee-saminu](https://ng.linkedin.com/in/abzee-saminu-5ba253236)
 - **X:** [@AbzeeSaminu](https://x.com/AbzeeSaminu)
 - **GitHub:** You've Already Made It Here xd:).
