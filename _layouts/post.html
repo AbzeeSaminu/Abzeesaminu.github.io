@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }} | Abzee Saminu</title>
+<meta name="description" content="{{ page.summary | default: page.note | default: page.title }}">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<style>
+article{max-width:820px;margin:40px auto;padding:34px}
+article h1{font-size:34px;color:#fff;margin-bottom:6px}
+article h2{color:var(--v);margin:30px 0 10px;font-size:22px}
+article h3{color:#fff;margin:24px 0 8px;font-size:18px}
+article p,article li{color:#cfcdf0;margin-bottom:14px}
+article ul,article ol{margin:0 0 14px 22px}
+article a{color:var(--c)}
+article blockquote{border-left:3px solid var(--v);padding:2px 16px;margin:14px 0;color:var(--dim)}
+article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+article table{border-collapse:collapse;display:block;overflow-x:auto;margin:14px 0}
+article th,article td{border:1px solid var(--line);padding:6px 12px;text-align:left}
+article code{font:13px var(--mono);background:rgba(0,0,0,.4);border-radius:4px;padding:1px 6px;color:var(--g)}
+pre{background:rgba(0,0,0,.45);border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font:13px/1.6 var(--mono);color:var(--g);margin:12px 0 18px}
+pre code,.highlight pre{background:none;border:0;padding:0;margin:0}
+.highlight{margin:12px 0 18px}
+article img{max-width:100%;border-radius:10px;border:1px solid var(--line)}
+.meta{font:12px var(--mono);color:var(--dim);margin-bottom:24px}
+.flag{color:var(--w)}
+</style></head>
+<body><canvas id="galaxy"></canvas>
+<header class="nav"><div class="wrap"><a class="brand" href="/">abzeesaminu<b>@</b>blog</a><nav>
+{% if page.collection == "ctf-writeups" %}<a href="/#ctf-writeups">← all ctf writeups</a>
+{% elsif page.collection == "ctf-authored" %}<a href="/#ctf-authored">← all challenges</a>
+{% elsif page.collection == "research" %}<a href="/#research">← all research</a>
+{% else %}<a href="/#machines">← all machines</a>{% endif %}
+</nav></div></header>
+<main class="wrap"><article class="glass">
+<div class="meta">
+{%- if page.collection == "machines" -%}
+  {{ page.platform }} · {{ page.level }} · {{ page.date | date: "%Y-%m-%d" }}
+{%- elsif page.collection == "research" -%}
+  {{ page.category }} · {{ page.date | date: "%Y-%m-%d" }}
+{%- else -%}
+  {{ page.event }} · {{ page.category }}{% if page.points %} · {{ page.points }} pts{% endif %} · {{ page.date | date: "%Y-%m-%d" }}
+{%- endif -%}
+</div>
+<h1>{{ page.title }}</h1>
+{% if page.tags and page.tags.size > 0 %}<div class="tg" style="margin:0 0 22px">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</div>{% endif %}
+{{ content }}
+</article></main>
+<script src="/assets/galaxy.js"></script>
+</body></html>
