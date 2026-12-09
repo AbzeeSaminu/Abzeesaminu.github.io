@@ -2,6 +2,7 @@
 title: Nara
 platform: Proving Ground Practice
 level: Medium
+os: Active Directory
 date: 2024-10-29
 tags: [nmap, impacket-lookupsid, impacket-smbserver, smbclient, ntlm_theft, responder, hashcat, netexec, ldapsearch, bloody-python, neo4j, bloodhound, ldapmodify, evil-winrm, lateral-movement, certipy-ad, esc4]
 ---
