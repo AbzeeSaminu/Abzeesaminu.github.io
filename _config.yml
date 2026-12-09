@@ -1,10 +1,10 @@
 title: Abzee Saminu
 future: true
 
+collections_dir: posts
+
 exclude:
   - README.md
-  - templates
-  - posts/_template.html
 
 collections:
   machines:
