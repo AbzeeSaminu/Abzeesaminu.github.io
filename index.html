@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abzee Saminu | PNPT · CTF Author · Writeups</title>
-<meta name="description" content="Abzee Saminu - PNPT certified penetration tester, CTF author. Writeups from TryHackMe, HackTheBox, VulnHub and more.">
+<title>Abzee Saminu | PNPT · CTF Author · Writeups · Research</title>
+<meta name="description" content="Abzee Saminu - PNPT certified penetration tester, CTF author and security researcher. Writeups, CTF challenges, AI and API security research.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
@@ -14,7 +14,7 @@
 
 <header class="nav"><div class="wrap">
   <a class="brand" href="#hero">abzeesaminu<b>@</b>blog</a>
-  <nav><a href="#hero">~</a><a href="#writeups">writeups</a><a href="#ctf">ctf-author</a><a href="#about">about</a></nav>
+  <nav><a href="#hero">~</a><a href="#machines">machines</a><a href="#ctf-writeups">ctf</a><a href="#ctf-authored">authored</a><a href="#research">research</a><a href="#about">about</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -25,8 +25,10 @@
     <div class="badges" id="badges"></div>
     <p id="bio"></p>
     <div class="stats">
-      <div class="stat"><b id="s1">0</b><span>writeups</span></div>
-      <div class="stat"><b id="s2">0</b><span>ctf authored</span></div>
+      <div class="stat"><b id="s1">0</b><span>machines</span></div>
+      <div class="stat"><b id="s2">0</b><span>ctf writeups</span></div>
+      <div class="stat"><b id="s5">0</b><span>ctf authored</span></div>
+      <div class="stat"><b id="s4">0</b><span>research</span></div>
       <div class="stat"><b id="s3">0</b><span>certs</span></div>
     </div>
     <div class="social" id="social"></div>
@@ -37,15 +39,26 @@
   </div>
 </div>
 
-<section id="writeups">
-  <div class="h"><h2>Writeups</h2><code>$ ls ./writeups</code></div>
-  <div class="filters" id="filters"></div>
+<section id="machines">
+  <div class="h"><h2>Rooted Machines</h2><code>$ ls ./machines</code></div>
+  <div class="filters" id="mfilters"></div>
+  <div class="grid" id="mgrid"></div>
+</section>
+
+<section id="ctf-writeups">
+  <div class="h"><h2>CTF Writeups</h2><code>$ ls ./ctf-writeups</code></div>
+  <div class="filters" id="wfilters"></div>
   <div class="grid" id="wgrid"></div>
 </section>
 
-<section id="ctf">
-  <div class="h"><h2>CTF Author</h2><code>$ cat ./challenges-authored</code></div>
-  <div class="grid" id="cgrid"></div>
+<section id="ctf-authored">
+  <div class="h"><h2>CTF Authored</h2><code>$ ls ./ctf-authored</code></div>
+  <div class="grid" id="agrid"></div>
+</section>
+
+<section id="research">
+  <div class="h"><h2>Research</h2><code>$ ls ./research</code></div>
+  <div class="grid" id="rgrid"></div>
 </section>
 
 <section id="about">
@@ -66,18 +79,27 @@ const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"]/g,c=>(
 $('nm').textContent=ME.name;$('bio').textContent=ME.bio;$('abt').textContent=ME.bio;$('y').textContent=new Date().getFullYear();
 $('ttl').textContent=`${ME.user}@${ME.host}: ~`;
 $('badges').innerHTML=ME.certs.map(c=>`<span class="badge hot">🏅 ${esc(c)}</span>`).join('')+'<span class="badge">🚩 CTF Author</span>';
-$('s1').textContent=WRITEUPS.length;$('s2').textContent=CTFS.length;$('s3').textContent=ME.certs.length;
+$('s1').textContent=MACHINES.length;$('s2').textContent=CTF_WRITEUPS.length;$('s5').textContent=CTF_AUTHORED.length;$('s3').textContent=ME.certs.length;$('s4').textContent=RESEARCH.length;
 $('social').innerHTML=[['blog',ME.blog],['github',ME.github],['x',ME.x],['linkedin',ME.linkedin]].map(([k,v])=>`<a href="${esc(v)}" target="_blank" rel="noopener">${k}</a>`).join('');
 $('skills').innerHTML=Object.entries(SKILLS).map(([k,v])=>`<div class="sk"><b>[${esc(k)}]</b><div>${v.map(esc).join(' · ')}</div></div>`).join('');
 let ri=0,ci=0,del=false;(function tick(){const w=ME.tagline[ri];ci+=del?-1:1;$('role').textContent='> '+w.slice(0,ci);
  let t=del?40:90;if(!del&&ci===w.length){del=true;t=1400}else if(del&&ci===0){del=false;ri=(ri+1)%ME.tagline.length;t=300}setTimeout(tick,t)})();
-const cats=['All',...new Set(WRITEUPS.map(w=>w.c))];
-const soon='<div class="glass card"><div class="top"><span>status</span></div><h3>Coming soon</h3><p>Fresh writeups are on the way.</p></div>';
-function draw(f){$('wgrid').innerHTML=!WRITEUPS.length?soon:WRITEUPS.filter(w=>f==='All'||w.c===f).sort((a,b)=>b.d.localeCompare(a.d)).map(w=>
-`<a class="glass card" href="${esc(w.u)}"><div class="top"><span>${esc(w.c)} · ${esc(w.d)}</span><span class="lv ${esc(w.l)}">${esc(w.l)}</span></div><h3>${esc(w.t)}</h3><div class="tg">${(w.tags||[]).map(t=>`<span>${esc(t)}</span>`).join('')}</div></a>`).join('');
- $('filters').innerHTML=cats.map(c=>`<button class="f ${c===f?'on':''}" data-f="${esc(c)}">${esc(c)}</button>`).join('')}
-$('filters').onclick=e=>{const b=e.target.closest('[data-f]');if(b)draw(b.dataset.f)};draw('All');
-$('cgrid').innerHTML=!CTFS.length?soon:CTFS.map(c=>`<a class="glass card" href="${esc(c.u)}"><div class="top"><span>${esc(c.ev)}</span><span class="lv Hard">${esc(c.cat)} · ${esc(c.pts)}pts</span></div><h3>${esc(c.t)}</h3><p>${esc(c.note)}</p></a>`).join('');
+const soon='<div class="glass card"><div class="top"><span>status</span></div><h3>Coming soon</h3><p>Fresh posts are on the way.</p></div>';
+const tags=t=>`<div class="tg">${(t||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
+function section(list,key,fbox,gbox,card){
+  const cats=['All',...new Set(list.map(x=>x[key]).filter(Boolean))];
+  const draw=f=>{
+    $(gbox).innerHTML=!list.length?soon:list.filter(x=>f==='All'||x[key]===f).sort((a,b)=>b.d.localeCompare(a.d)).map(card).join('');
+    $(fbox).innerHTML=list.length>1?cats.map(c=>`<button class="f ${c===f?'on':''}" data-f="${esc(c)}">${esc(c)}</button>`).join(''):'';
+  };
+  $(fbox).onclick=e=>{const b=e.target.closest('[data-f]');if(b)draw(b.dataset.f)};draw('All');
+}
+section(MACHINES,'c','mfilters','mgrid',m=>`<a class="glass card" href="${esc(m.u)}"><div class="top"><span>${esc(m.c)} · ${esc(m.d)}</span><span class="lv ${esc(m.l)}">${esc(m.l)}</span></div><h3>${esc(m.t)}</h3>${tags(m.tags)}</a>`);
+section(CTF_WRITEUPS,'cat','wfilters','wgrid',w=>`<a class="glass card" href="${esc(w.u)}"><div class="top"><span>${esc(w.ev)} · ${esc(w.d)}</span><span class="lv Hard">${esc(w.cat)}${w.pts?' · '+esc(w.pts)+'pts':''}</span></div><h3>${esc(w.t)}</h3>${tags(w.tags)}</a>`);
+$('agrid').innerHTML=!CTF_AUTHORED.length?soon:CTF_AUTHORED.map(c=>`<a class="glass card" href="${esc(c.u)}"><div class="top"><span>${esc(c.ev)}</span><span class="lv Hard">${esc(c.cat)}${c.pts?' · '+esc(c.pts)+'pts':''}</span></div><h3>${esc(c.t)}</h3><p>${esc(c.note)}</p></a>`).join('');
+</script>
+<script>
+$('rgrid').innerHTML=!RESEARCH.length?soon:RESEARCH.map(r=>`<a class="glass card" href="${esc(r.u)}"><div class="top"><span>${esc(r.c)} · ${esc(r.d)}</span></div><h3>${esc(r.t)}</h3><p>${esc(r.note)}</p>${tags(r.tags)}</a>`).join('');
 </script>
 <script src="assets/terminal.js"></script>
 </body>
