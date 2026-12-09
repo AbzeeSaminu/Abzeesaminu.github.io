@@ -1,0 +1,31 @@
+title: Abzee Saminu
+future: true
+
+exclude:
+  - README.md
+  - templates
+  - posts/_template.html
+
+collections:
+  machines:
+    output: true
+    permalink: /machines/:name/
+  ctf-writeups:
+    output: true
+    permalink: /ctf-writeups/:name/
+  ctf-authored:
+    output: true
+    permalink: /ctf-authored/:name/
+  research:
+    output: true
+    permalink: /research/:name/
+
+defaults:
+  - scope: { path: "", type: "machines" }
+    values: { layout: "post" }
+  - scope: { path: "", type: "ctf-writeups" }
+    values: { layout: "post" }
+  - scope: { path: "", type: "ctf-authored" }
+    values: { layout: "post" }
+  - scope: { path: "", type: "research" }
+    values: { layout: "post" }
