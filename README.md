@@ -60,7 +60,7 @@ I'm a penetration tester and CTF author. I love security and breaking things the
 
 ## Featured writeups
 
-Coming soon.
+- **[Nara](https://abzeesaminu.github.io/machines/nara/)** (Proving Grounds Practice, Medium, Active Directory): NTLM hash capture, BloodHound enumeration, lateral movement and ADCS ESC4 abuse.
 
 
 ## Let's connect
