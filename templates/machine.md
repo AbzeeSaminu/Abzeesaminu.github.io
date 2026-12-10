@@ -2,7 +2,8 @@
 title: Soccer
 platform: HackTheBox
 level: Easy
-os: Linux
+# env options: Linux | Windows | Active Directory | Cloud
+env: Linux
 date: 2026-12-01
 tags: [nmap, web, privesc]
 ---
