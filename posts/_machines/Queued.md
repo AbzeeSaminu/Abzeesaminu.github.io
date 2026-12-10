@@ -7,11 +7,11 @@ date: 2026-12-10
 tags: [nmap, lfi, proc-self-environ, enumerate-iam, aws, awscli, sqs, cron, path-traversal, arbitrary-file-write, authorized_keys, ssh, linpeas]
 ---
 
-Queued is a Medium rated machine from HackSmarter that mixes web and cloud. The website has a local file inclusion bug, and reading `/proc/self/environ` through it leaks an AWS access key and secret key. I use `enumerate-iam` to see what the keys can do, and find I can use aws sqs to send messages to a queue. The LFI also lets me read content of `/etc/crontab`, which shows a running job called `report.sh` that processes messages from that queue. The job builds a file from a filename and contents in each message and doesn't sanitize the filename, so I use aws sqs send-message with `../.ssh/authorized_keys` as the filename and my public key as the contents. That writes my key into gregor's home directory and lets me SSH in as gregor. For root, I ran `Linpeas` which expose the root password, which I use to switch to root.
+Queued is a Medium-rated machine from HackSmarter that mixes web and cloud. The website has a local file inclusion bug, and reading `/proc/self/environ` through it leaks an AWS access key and secret key. I use `enumerate-iam` to see what the keys can do, and find I can use aws sqs to send messages to a queue. The LFI also lets me read content of `/etc/crontab`, which shows a running job called `report.sh` that processes messages from that queue. The job builds a file from a filename and contents in each message and doesn't sanitize the filename, so I use aws sqs send-message with `../.ssh/authorized_keys` as the filename and my public key as the contents. That writes my key into gregor's home directory and lets me SSH in as gregor. For root, I ran `linpeas`, which exposed the root password, which I use to switch to root.
 
 ## Recon
 
-I started off with simple nmap scan which find two open ports, SSH (22) and HTTP (8080).
+I started off with a simple nmap scan which found two open ports, SSH (22) and HTTP (8080).
 
 ```
 ┌──(abzeesec㉿abzee-sec)-[~/queued]
@@ -52,15 +52,15 @@ Service detection performed. Please report any incorrect results at https://nmap
 Nmap done: 1 IP address (1 host up) scanned in 113.34 seconds
 ```
 
-I decided to see what's running on the HTTP found and notice is just a simple editor called `Nyan CMS`.
+I decided to see what's running on the HTTP port and noticed it was just a simple editor called `Nyan CMS`.
 
 <img width="1643" height="878" alt="image" src="https://github.com/user-attachments/assets/78d932fb-4e3b-4991-9d5b-7279dcef4f0d" />
 
-I decided to explore the enter editor button to see what waiting infront and looking it is just a simple editor that take any filename as a text and saved it. I also observe a file name called `test.html`, but I will be back for that, first of all I decided to create a file to see how it works.
+I decided to explore the enter editor button to see what was waiting in front, and it is just a simple editor that takes any filename as text and saves it. I also observed a file name called `test.html`, but I will be back for that, first of all I decided to create a file to see how it works.
 
 <img width="1679" height="957" alt="image" src="https://github.com/user-attachments/assets/984cea94-2c00-4ec5-abef-2fef85daee2b" />
 
-I tried a simple `XSS` payload, then click on save, immediately I notice that the editor endpoint now have a file parameter serving our file this already hint to LFI.
+I tried a simple `XSS` payload, then clicked save. Immediately I noticed that the editor endpoint now has a file parameter serving our file, which already hints at LFI.
 
 <img width="1643" height="962" alt="image" src="https://github.com/user-attachments/assets/a3fcaaa9-b301-4f98-bcb7-69b139b438a8" />
 
@@ -68,20 +68,20 @@ With this I know what to try next so I see if I can access internal files and tr
 
 <img width="1578" height="959" alt="image" src="https://github.com/user-attachments/assets/67e244a7-99db-4fe5-ae00-4731ddeb25b9" />
 
-Now I have a confirmed local file inclusion (LFI), I tried escalating further to see which can of files I can read first of all is to see if I can read the user `gregor` private key but unfortunately I was hit with the `500 Internal Server` error I also tried other files but same thing that is when I noticed that my read access is limited.
+Now that I have a confirmed local file inclusion (LFI), I tried escalating further to see which kind of files I can read. First I tried to read the user `gregor`'s private key, but I was hit with the `500 Internal Server` error. I also tried other files but got the same thing, that is when I noticed that my read access is limited.
 
 <img width="1542" height="906" alt="image" src="https://github.com/user-attachments/assets/947dbdfd-4f96-4d65-be25-8f6aa4679dfa" />
 
-Then I pushed further by reading the content of `/proc/self/cmdline` which gave path to the source path but trying to read it gave file not found instead.
+Then I pushed further by reading the content of `/proc/self/cmdline` which gave the path to the source, but trying to read it gave file not found instead.
 
 <img width="1516" height="950" alt="image" src="https://github.com/user-attachments/assets/00a4a04d-26e0-4be8-ba81-08297863933f" />
 <img width="1547" height="973" alt="image" src="https://github.com/user-attachments/assets/01742a4e-94e3-47a9-a6d5-f9d9b5d7a6c5" />
 
-With no further luck, then I tried on reading the environment which expose an aws ID and secret key `/proc/self/environment`.
+With no further luck, I then tried reading the environment, which exposed an AWS ID and secret key, through `/proc/self/environ`.
 
 <img width="1475" height="961" alt="image" src="https://github.com/user-attachments/assets/48067729-16d5-4422-bcb8-26a8178d7229" />
 
-With this I know what to tried next so I configure the credential and setup a profile and then enumerate to see which access I have with this key using `enumerate-iam`.
+With this I know what to try next, so I configure the credential and set up a profile, then enumerate to see what access I have with this key using `enumerate-iam`.
 
 ```
 ┌──(abzeesec㉿abzee-sec)-[~/queued]
@@ -115,7 +115,7 @@ aws_session_token =
 2026-12-10 09:14:31,751 - 7502 - [ERROR] Remove globalaccelerator.describe_accelerator_attributes action
 ```
 
-Nice, we have some cool access to some command, I firstly tried to see what i can do with the lambda and lambda list event source mapping but got nothing out of them or what to use with them, then I shift my focus on the `sqs` list because have work on something similar with it on HTB machine `Nimbus`. The Simple Queue Service (SQS) is AWS’s managed message queue and with it am able to list the queues.
+Nice, we have some cool access to some commands. I firstly tried to see what I can do with the lambda and lambda list event source mapping, but got nothing out of them or what to use with them, then I shifted my focus on the `sqs` list because I have worked on something similar with it on HTB machine `Nimbus`. The Simple Queue Service (SQS) is AWS’s managed message queue, and with it I am able to list the queues.
 
 ```
 ┌──(abzeesec㉿abzee-sec)-[~/queued/enumerate-iam]
@@ -149,7 +149,7 @@ I can get some information about the queue and see what we can do about it.
 }
 ```
 
-I can further enumerate to read from the queue but unfortunately it work but no message.
+I can further enumerate to read from the queue, but unfortunately it works but there's no message.
 
 ```
 ┌──(abzeesec㉿abzee-sec)-[~/queued/enumerate-iam]
@@ -158,7 +158,7 @@ I can further enumerate to read from the queue but unfortunately it work but no 
 ┌──(abzeesec㉿abzee-sec)-[~/queued/enumerate-iam]
 ```
 
-So I tried to write instead using the web format which expect a filename and content for creating a file.
+So I tried to write instead using the web format, which expects a filename and content for creating a file.
 
 <img width="746" height="414" alt="image" src="https://github.com/user-attachments/assets/d99894de-f556-4514-b335-8b28ee7eb93c" />
 
@@ -171,18 +171,18 @@ So I tried to write instead using the web format which expect a filename and con
     "MessageId": "47fe64e4-1405-4b8b-82f7-80755420e1eb"
 ```
 
-I was able to write file so I tried checking to access it with lfi but file not found trid different combination like trying path traversal to write to the webroot but nothing seems to work I tried different techniques still no luck then I tried to use the lfi to see if there is any cronjob running that we can use to chain this and have access to the server so I tried to read the `/etc/crontab`.
+I was able to write a file, so I tried checking to access it with the LFI, but got file not found. I tried different combinations, like path traversal to write to the webroot, but nothing seemed to work. I tried different techniques, still no luck. Then I tried using the LFI to see if there is any cronjob running that we can use to chain this and have access to the server, so I tried to read the `/etc/crontab`.
 
 <img width="1610" height="952" alt="image" src="https://github.com/user-attachments/assets/47584957-8655-45c2-a7e4-bedc89e303e6" />
 
-So a cronjob running as user gregor and a file called /opt/report.sh that should be be my gotten ticket, I will read the file to further understand what it does.
+So a cronjob is running as user gregor, calling a file called /opt/report.sh, that should be my gotten ticket. I will read the file to further understand what it does.
 
 <img width="1551" height="946" alt="image" src="https://github.com/user-attachments/assets/da5c4ad8-fadc-43d6-81f3-657acb32f134" />
 
 
 ## Foothold
 
-I will use the the provided sqs queue url using path traversal to write my ssh public key into gregor home ssh directory then wait for 1mins for the cronjob to run and try to ssh using my private ssh key and the format which is same thing as I thought.
+I will use the provided sqs queue url, using path traversal, to write my ssh public key into gregor's home ssh directory, then wait for 1 min for the cronjob to run and try to ssh using my private ssh key and the format, which is the same thing as I thought.
 
 ```
 ┌──(abzeesec㉿abzee-sec)-[~/queued]
@@ -200,7 +200,7 @@ ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDSzlYQueR2Gx37GwQcTYOztUWA0zKNbOTCzbCDwVRq
 }
 ```
 
-I will wait for a mins and then tried ssh using my ssh private key as user gregor.
+I will wait for a min and then try ssh using my ssh private key as user gregor.
 
 ```
 ┌──(abzeesec㉿abzee-sec)-[~/queued]
@@ -250,7 +250,7 @@ applicable law.
 gregor@ip-10-20-1-67:~$
 ```
 
-In the gregor home directory I noticed that the file I created got into the gregor home directory `Abzee.txt.` and we then also have the content of `user.txt`.
+In gregor's home directory I noticed that the file I created, `Abzee.txt.`, got in, and we then also have the content of `user.txt`.
 
 ```
 gregor@ip-10-20-1-67:~$ ls -la
@@ -276,7 +276,7 @@ gregor@ip-10-20-1-67:~$
 
 ## Privilege Escalation
 
-I will run `linpeas` then carefully go through it, through the process I enter the root password and the content of the root flag which I suppose think that it shouldn't be that way for a medium machine getting the root flag without digging deep but maybe it is the intended way or a silly mistake from the author what do I know.
+I will run `linpeas` then carefully go through it. Through the process I come across the root password and the content of the root flag, which I think shouldn't be that way for a medium machine, getting the root flag without digging deep. But maybe it is the intended way, or a silly mistake from the author, what do I know.
 
 <img width="1247" height="751" alt="image" src="https://github.com/user-attachments/assets/7bc77047-8f7f-453a-bb28-f494bddb9b0b" />
 <img width="1236" height="799" alt="image" src="https://github.com/user-attachments/assets/f9dad035-f29a-48af-a3c9-4a09a2ebe06f" />
