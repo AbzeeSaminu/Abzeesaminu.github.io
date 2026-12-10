@@ -79,7 +79,7 @@ Then I pushed further by reading the content of `/proc/self/cmdline` which gave 
 
 With no further luck, I then tried reading the environment, which exposed an AWS ID and secret key, through `/proc/self/environ`.
 
-<img width="1475" height="961" alt="image" src="https://github.com/user-attachments/assets/48067729-16d5-4422-bcb8-26a8178d7229" />
+<img width="1394" height="914" alt="image" src="https://github.com/user-attachments/assets/317a415f-9de0-4eaa-b791-e272f309eb77" />
 
 With this I know what to try next, so I configure the credential and set up a profile, then enumerate to see what access I have with this key using `enumerate-iam`.
 
