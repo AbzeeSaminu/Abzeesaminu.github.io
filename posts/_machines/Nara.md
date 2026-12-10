@@ -13,8 +13,6 @@ Nara is a Medium-rated Active Directory machine from Proving Grounds Practice. G
 
 Alright, folks! You know we can’t resist a good enumeration, right? So let’s kick things off with simple `nmap` and start with the low hanging fruits port. Let’s see what surprises they have in store for us, muahahaha!
 
-> **Note:** Proving Grounds assigns a new IP address whenever the machine is reset, so the target IP changes between some commands and screenshots in this writeup.
-
 ```
 ┌──(abzee㉿Saminu)-[~/Documents/PGP/Nara]
 └─$ nmap -Pn -sC -sV --min-rate 2000 -oA nmap 192.168.228.30
