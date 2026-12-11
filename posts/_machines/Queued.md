@@ -276,7 +276,7 @@ gregor@ip-10-20-1-67:~$
 
 ## Privilege Escalation
 
-I will run `linpeas` then carefully go through it. Through the process I come across the root password and the content of the root flag, which I think shouldn't be that way for a medium machine, getting the root flag without digging deep. But maybe it is the intended way, or a silly mistake from the author, what do I know.
+I will run `linpeas` then carefully go through it. Through the process I come across the root password and the content of the root flag, which I think shouldn't be that way for a medium machine, getting the root flag without digging deep. But maybe it is the intended way, or a little mistake from the author, what do I know.
 
 <img width="1247" height="751" alt="image" src="https://github.com/user-attachments/assets/7bc77047-8f7f-453a-bb28-f494bddb9b0b" />
 <img width="1236" height="799" alt="image" src="https://github.com/user-attachments/assets/f9dad035-f29a-48af-a3c9-4a09a2ebe06f" />
